@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Письмо к Новому году</title>
+<style>
+:root{--paper:#f4ead7;--ink:#49372d;--wine:#783d43;--gold:#b18a52;--muted:#806d5d}
+*{box-sizing:border-box} body{margin:0;background:#241d1b;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+main{min-height:100vh;padding:28px 14px 60px;background:radial-gradient(ellipse at top,#59413a 0,#241d1b 62%);display:flex;align-items:flex-start;justify-content:center}
+.shell{width:min(760px,100%);background:var(--paper);border:1px solid #c6aa7d;box-shadow:0 18px 60px #0009;position:relative;padding:clamp(22px,5vw,48px);overflow:hidden}
+.shell:before{content:"";position:absolute;inset:10px;border:1px solid #c9b28e;pointer-events:none}
+.top{text-align:center;color:var(--wine);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+h1{text-align:center;font-weight:normal;font-size:clamp(32px,7vw,54px);line-height:1.08;margin:18px 0 8px}
+.subtitle{text-align:center;color:var(--muted);font-style:italic;margin-bottom:28px}
+.rule{display:flex;align-items:center;gap:12px;color:var(--gold);margin:24px 0}.rule:before,.rule:after{content:"";height:1px;background:#cbb58f;flex:1}
+.envelope-wrap{text-align:center;margin:28px auto 22px}
+.envelope{width:210px;height:138px;margin:auto;position:relative;background:#d8c19a;border:1px solid #a98d60;cursor:pointer;box-shadow:0 7px 18px #634c3033;transition:transform .25s}
+.envelope:hover{transform:translateY(-3px)}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#b99b6c 50%,transparent 50.8%),linear-gradient(215deg,transparent 49.5%,#c6aa7d 50%,transparent 50.8%)}
+.flap{position:absolute;left:0;top:0;width:0;height:0;border-left:104px solid transparent;border-right:104px solid transparent;border-top:76px solid #c6aa7d;z-index:2;transform-origin:top;transition:transform .6s}
+.seal{position:absolute;z-index:3;left:calc(50% - 17px);top:60px;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#f5e8d0;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 5px #0003}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .seal{opacity:0}
+.hint{font-size:13px;color:var(--muted);font-style:italic;margin-top:12px}
+button,.upload-label{font-family:inherit;background:var(--wine);color:#fff4e4;border:0;padding:11px 17px;cursor:pointer;font-size:14px;letter-spacing:.03em}
+button.secondary{background:transparent;color:var(--wine);border:1px solid #a67d70}
+button:hover,.upload-label:hover{filter:brightness(1.12)}
+.hidden{display:none!important}
+.letter{background:#fbf5e9;border:1px solid #ddcba9;padding:clamp(18px,4vw,32px);line-height:1.8;font-size:17px;box-shadow:inset 0 0 30px #bda77a18}
+.letter p{margin:0 0 16px}.sign{text-align:right;font-style:italic;color:var(--wine);margin-top:22px}
+section{margin-top:34px}.section-title{text-align:center;color:var(--wine);font-size:23px;font-weight:normal;margin:0 0 16px}
+.memories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.memory{background:#e9dcc4;padding:10px;border:1px solid #d0bc98;text-align:center}
+.memory img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#d8c9ae}
+.memory p{font-size:14px;font-style:italic;margin:9px 0 2px}
+input[type=file]{display:none}
+.edit-note{font:12px Arial,sans-serif;color:#786656;text-align:center;margin-top:10px}
+.secret-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.secret{min-height:72px;background:#e8d8bd;color:var(--wine);border:1px solid #c9b18a;font-size:15px}
+.secret.revealed{background:#fff8eb;color:var(--ink);font-style:italic}
+.music{text-align:center;background:#e9dcc4;padding:18px;border:1px solid #d0bc98}
+.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:35px;font-style:italic}
+.small{font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:480px){.memories,.secret-grid{grid-template-columns:1fr}.memory img{aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<main><div class="shell">
+  <div class="top">✦ письмо, написанное с любовью ✦</div>
+  <h1>Для тебя,<br>в новом году</h1>
+  <div class="subtitle">одна маленькая история о нас</div>
+  <div class="rule">❦</div>
+
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть письмо">
+      <div class="flap"></div><div class="seal">A</div>
+    </div>
+    <div class="hint" id="hint">Нажми на конверт, чтобы прочитать письмо</div>
+  </div>
+
+  <div class="letter hidden" id="letter">
+    <p>Моя дорогая,</p>
+    <p>В конце года особенно хочется остановиться и вспомнить самое важное. И среди всех событий, дней и случайностей есть то, за что я благодарна этому году больше всего, — за то, что в моей жизни есть ты.</p>
+    <p>Даже когда между нами расстояние, ты остаёшься частью моих обычных дней: в мыслях, в улыбках от случайных воспоминаний, в ожидании сообщения и в планах, которые хочется однажды осуществить вместе.</p>
+    <p>Я не знаю, каким будет каждый день нового года, но хочу, чтобы в нём было больше наших разговоров, смешных моментов, тёплых встреч и маленьких общих традиций. Пусть у тебя получается то, о чём ты мечтаешь. Пусть рядом будут спокойствие, силы и люди, с которыми можно быть собой.</p>
+    <p>Спасибо тебе за твоё присутствие в моей жизни. Я очень дорожу тобой. И если бы мне снова пришлось выбирать самое ценное воспоминание этого года, я бы снова выбрала моменты, в которых есть ты.</p>
+    <p>С Новым годом, любимая. Пусть впереди нас ждёт ещё много страниц — и пусть некоторые из них мы напишем рядом.</p>
+    <div class="sign">Твоя Ася ♡</div>
+  </div>
+
+  <section>
+    <h2 class="section-title">Несколько мгновений, которые хочется сохранить</h2>
+    <div class="memories">
+      <div class="memory"><img id="photo1" alt="Ваше фото 1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='450'%3E%3Crect width='100%25' height='100%25' fill='%23d8c9ae'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%237d6652' font-size='25'%3Eнаше фото%3C/text%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' fill='%237d6652' font-size='16'%3Eдобавь снимок%3C/text%3E%3C/svg%3E"><p contenteditable="true">Момент, который хочется помнить</p><label class="upload-label" for="file1">Добавить фото</label><input id="file1" type="file" accept="image/*" data-target="photo1"></div>
+      <div class="memory"><img id="photo2" alt="Ваше фото 2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='450'%3E%3Crect width='100%25' height='100%25' fill='%23d8c9ae'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%237d6652' font-size='25'%3Eнаше фото%3C/text%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' fill='%237d6652' font-size='16'%3Eдобавь снимок%3C/text%3E%3C/svg%3E"><p contenteditable="true">Наше маленькое счастье</p><label class="upload-label" for="file2">Добавить фото</label><input id="file2" type="file" accept="image/*" data-target="photo2"></div>
+    </div>
+    <div class="edit-note">Подписи под фотографиями можно изменить нажатием на текст.</div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Открой, когда захочешь ♡</h2>
+    <div class="secret-grid">
+      <button class="secret" data-message="Даже на расстоянии ты умеешь делать мой день теплее.">Когда скучаешь</button>
+      <button class="secret" data-message="Я верю в тебя. У тебя получится больше, чем ты сейчас думаешь.">Когда нужна поддержка</button>
+      <button class="secret" data-message="Вспомни один из наших смешных моментов. Я уверена, ты тоже улыбнёшься.">Когда грустно</button>
+      <button class="secret" data-message="Моё самое любимое место — там, где однажды мы будем рядом.">Когда мечтаешь о встрече</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Наша музыка</h2>
+    <div class="music">
+      <p style="margin-top:0;font-style:italic">Добавь песню, которая напоминает тебе о нас</p>
+      <label class="upload-label" for="audioFile">Выбрать музыку</label>
+      <input id="audioFile" type="file" accept="audio/*">
+      <audio id="audio" controls class="hidden" style="width:100%;margin-top:14px"></audio>
+      <p class="small">Музыкальный файл будет воспроизводиться на этом устройстве.</p>
+    </div>
+  </section>
+
+  <div class="rule">✧</div>
+  <div class="footer">«Пусть новый год станет ещё одной красивой главой нашей истории»<br><br>С любовью, Ася · 2027</div>
+  <p class="small">Личный макет открытки. Замени фотографии, подписи и текст на ваши настоящие воспоминания.</p>
+</div></main>
+<script>
+const envelope=document.getElementById('envelope'), letter=document.getElementById('letter'), hint=document.getElementById('hint');
+function openLetter(){envelope.classList.add('open');letter.classList.remove('hidden');hint.textContent='Письмо для тебя';}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+document.querySelectorAll('input[data-target]').forEach(input=>input.addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>document.getElementById(e.target.dataset.target).src=reader.result;reader.readAsDataURL(file);
+}));
+document.querySelectorAll('.secret').forEach(btn=>btn.addEventListener('click',()=>{
+ if(btn.classList.contains('revealed'))return;
+ btn.textContent=btn.dataset.message;btn.classList.add('revealed');
+}));
+document.getElementById('audioFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ const audio=document.getElementById('audio');audio.src=URL.createObjectURL(file);audio.classList.remove('hidden');audio.play().catch(()=>{});
+});
+</script>
+</body></html>
