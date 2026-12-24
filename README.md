@@ -1,1 +1,1 @@
-# novogodnyaya-otkrytka
+# dla lubimoi
